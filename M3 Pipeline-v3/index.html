@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <script>
+var startPage = "10. CDC type demo.html";
+const files = ["/2B. DLT & View Types - Python.html","/5. Qual_Expect_Pipeline SQL.html","/index.html","/4. Pipeline Python_Asset.html","/9. Log Table Queries.html","/DLT E-Commerce ETL Pipeline.html","/2A. DLT & View Types - SQL.html","/3. Pipeline SQL_Asset.html","/8. Log to Delta Table.html","/6. Qual_Expect_Pipeline Python.html","/10. CDC type demo.html","/Other/1. Simple Pipeline SQL.html","/7. Inner Join Demo.html"];
+if (location.hash.length > 1) {
+  const potentialStartPage = decodeURI(location.hash.trim().substring(1))
+  if (files.includes("/" + potentialStartPage)) {
+    startPage = potentialStartPage;
+  }
+}
+</script>
+<style>
+li {
+  list-style: none;
+  margin-left: -20px;
+}
+</style>
+<meta name="databricks-html-version" content="1">
+<title>M3 Pipeline - Databricks</title>
+
+<meta charset="utf-8">
+<meta name="google" content="notranslate">
+<meta name="robots" content="nofollow, noindex">
+<meta http-equiv="Content-Language" content="en">
+<meta http-equiv="Content-Type" content="text/html; charset=UTF8">
+
+<link rel="stylesheet" type="text/css" href="https://databricks-prod-cloudfront.cloud.databricks.com/static/monolith-ui_2026-03-13_22.50.00Z_monolith-ui_r6391_71cac1ac_1778332148/css/notebook-main.css">
+<link rel="icon" type="image/png" href="https://databricks-prod-cloudfront.cloud.databricks.com/static/monolith-ui_2026-03-13_22.50.00Z_monolith-ui_r6391_71cac1ac_1778332148/login/favicon.ico"/>
+<script>window.__STATIC_SETTINGS__ = {"sandboxForSandboxFrame":"allow-scripts allow-popups allow-popups-to-escape-sandbox allow-forms allow-same-origin allow-downloads","deploymentMode":"production","disableExportNotebook":false,"enableNotebookTableClipboard":true,"databricks.fe.enableColorConsistency":false,"staticNotebookResourceUrl":"https://databricks-prod-cloudfront.cloud.databricks.com/static/monolith-ui_2026-03-13_22.50.00Z_monolith-ui_r6391_71cac1ac_1778332148/","disableResultsDownloading":true};</script>
+<script>var __DATABRICKS_NOTEBOOK_MODEL = 'JTdCJTIydmVyc2lvbiUyMiUzQSUyMk5vdGVib29rVjElMjIlMkMlMjJvcmlnSWQlMjIlM0EwJTJDJTIybmFtZSUyMiUzQSUyMk0zJTIwUGlwZWxpbmUlMjIlMkMlMjJsYW5ndWFnZSUyMiUzQSUyMiUyMiUyQyUyMmNvbW1hbmRzJTIyJTNBJTVCJTdCJTIydmVyc2lvbiUyMiUzQSUyMkNvbW1hbmRWMSUyMiUyQyUyMm9yaWdJZCUyMiUzQTAlMkMlMjJndWlkJTIyJTNBJTIyNGYzMTU0YmEtYmE1Ny00YzkwLWE1ZjYtMWNjZDA2MTIwM2UyJTIyJTJDJTIyc3VidHlwZSUyMiUzQSUyMmNvbW1hbmQlMjIlMkMlMjJjb21tYW5kVHlwZSUyMiUzQSUyMmF1dG8lMjIlMkMlMjJwb3NpdGlvbiUyMiUzQTAuMCUyQyUyMmNvbW1hbmQlMjIlM0ElMjIlMjVtZCUyMCUyMyUyMyUyMyUyMyUyMCUzQ2ElMjBocmVmJTNEJTVDJTIyMTAuJTI1MjBDREMlMjUyMHR5cGUlMjUyMGRlbW8uaHRtbCU1QyUyMiUzRTEwLiUyMENEQyUyMHR5cGUlMjBkZW1vJTNDJTJGYSUzRSU1Q24lMjMlMjMlMjMlMjMlMjAlM0NhJTIwaHJlZiUzRCU1QyUyMjJBLiUyNTIwRExUJTI1MjAlMjUyNiUyNTIwVmlldyUyNTIwVHlwZXMlMjUyMC0lMjUyMFNRTC5odG1sJTVDJTIyJTNFMkEuJTIwRExUJTIwJTI2YW1wJTNCJTIwVmlldyUyMFR5cGVzJTIwLSUyMFNRTCUzQyUyRmElM0UlNUNuJTIzJTIzJTIzJTIzJTIwJTNDYSUyMGhyZWYlM0QlNUMlMjIyQi4lMjUyMERMVCUyNTIwJTI1MjYlMjUyMFZpZXclMjUyMFR5cGVzJTI1MjAtJTI1MjBQeXRob24uaHRtbCU1QyUyMiUzRTJCLiUyMERMVCUyMCUyNmFtcCUzQiUyMFZpZXclMjBUeXBlcyUyMC0lMjBQeXRob24lM0MlMkZhJTNFJTVDbiUyMyUyMyUyMyUyMyUyMCUzQ2ElMjBocmVmJTNEJTVDJTIyMy4lMjUyMFBpcGVsaW5lJTI1MjBTUUxfQXNzZXQuaHRtbCU1QyUyMiUzRTMuJTIwUGlwZWxpbmUlMjBTUUxfQXNzZXQlM0MlMkZhJTNFJTVDbiUyMyUyMyUyMyUyMyUyMCUzQ2ElMjBocmVmJTNEJTVDJTIyNC4lMjUyMFBpcGVsaW5lJTI1MjBQeXRob25fQXNzZXQuaHRtbCU1QyUyMiUzRTQuJTIwUGlwZWxpbmUlMjBQeXRob25fQXNzZXQlM0MlMkZhJTNFJTVDbiUyMyUyMyUyMyUyMyUyMCUzQ2ElMjBocmVmJTNEJTVDJTIyNS4lMjUyMFF1YWxfRXhwZWN0X1BpcGVsaW5lJTI1MjBTUUwuaHRtbCU1QyUyMiUzRTUuJTIwUXVhbF9FeHBlY3RfUGlwZWxpbmUlMjBTUUwlM0MlMkZhJTNFJTVDbiUyMyUyMyUyMyUyMyUyMCUzQ2ElMjBocmVmJTNEJTVDJTIyNi4lMjUyMFF1YWxfRXhwZWN0X1BpcGVsaW5lJTI1MjBQeXRob24uaHRtbCU1QyUyMiUzRTYuJTIwUXVhbF9FeHBlY3RfUGlwZWxpbmUlMjBQeXRob24lM0MlMkZhJTNFJTVDbiUyMyUyMyUyMyUyMyUyMCUzQ2ElMjBocmVmJTNEJTVDJTIyNy4lMjUyMElubmVyJTI1MjBKb2luJTI1MjBEZW1vLmh0bWwlNUMlMjIlM0U3LiUyMElubmVyJTIwSm9pbiUyMERlbW8lM0MlMkZhJTNFJTVDbiUyMyUyMyUyMyUyMyUyMCUzQ2ElMjBocmVmJTNEJTVDJTIyOC4lMjUyMExvZyUyNTIwdG8lMjUyMERlbHRhJTI1MjBUYWJsZS5odG1sJTVDJTIyJTNFOC4lMjBMb2clMjB0byUyMERlbHRhJTIwVGFibGUlM0MlMkZhJTNFJTVDbiUyMyUyMyUyMyUyMyUyMCUzQ2ElMjBocmVmJTNEJTVDJTIyOS4lMjUyMExvZyUyNTIwVGFibGUlMjUyMFF1ZXJpZXMuaHRtbCU1QyUyMiUzRTkuJTIwTG9nJTIwVGFibGUlMjBRdWVyaWVzJTNDJTJGYSUzRSU1Q24lMjMlMjMlMjMlMjMlMjAlM0NhJTIwaHJlZiUzRCU1QyUyMkRMVCUyNTIwRS1Db21tZXJjZSUyNTIwRVRMJTI1MjBQaXBlbGluZS5odG1sJTVDJTIyJTNFRExUJTIwRS1Db21tZXJjZSUyMEVUTCUyMFBpcGVsaW5lJTNDJTJGYSUzRSU1Q24lMjMlMjMlMjMlMjMlMjBPdGhlciU1Q24lMjAlMjAtJTIwJTNDYSUyMGhyZWYlM0QlNUMlMjJPdGhlciUyRjEuJTI1MjBTaW1wbGUlMjUyMFBpcGVsaW5lJTI1MjBTUUwuaHRtbCU1QyUyMiUzRTEuJTIwU2ltcGxlJTIwUGlwZWxpbmUlMjBTUUwlM0MlMkZhJTNFJTVDbiU1Q24lMjMlMjMlMjMlMjMlMjAlM0NhJTIwaHJlZiUzRCU1QyUyMmluZGV4Lmh0bWwlNUMlMjIlM0VpbmRleCUzQyUyRmElM0UlMjIlMkMlMjJjb21tYW5kVmVyc2lvbiUyMiUzQTElMkMlMjJzdGF0ZSUyMiUzQSUyMmZpbmlzaGVkJTIyJTJDJTIycmVzdWx0cyUyMiUzQW51bGwlMkMlMjJyZXN1bHREYmZzU3RhdHVzJTIyJTNBbnVsbCUyQyUyMnJlc3VsdERiZnNFcnJvck1lc3NhZ2UlMjIlM0FudWxsJTJDJTIyZXJyb3JTdW1tYXJ5JTIyJTNBbnVsbCUyQyUyMmVycm9yVHJhY2VUeXBlJTIyJTNBbnVsbCUyQyUyMmVycm9yJTIyJTNBbnVsbCUyQyUyMmVycm9yRGV0YWlscyUyMiUzQW51bGwlMkMlMjJiYXNlRXJyb3JEZXRhaWxzJTIyJTNBbnVsbCUyQyUyMndvcmtmbG93cyUyMiUzQSU1QiU1RCUyQyUyMnN0YXJ0VGltZSUyMiUzQTAlMkMlMjJzdWJtaXRUaW1lJTIyJTNBMCUyQyUyMmZpbmlzaFRpbWUlMjIlM0EwJTJDJTIyY29sbGFwc2VkJTIyJTNBZmFsc2UlMkMlMjJiaW5kaW5ncyUyMiUzQSU3QiU3RCUyQyUyMmlucHV0V2lkZ2V0cyUyMiUzQSU3QiU3RCUyQyUyMmRpc3BsYXlUeXBlJTIyJTNBJTIydGFibGUlMjIlMkMlMjJ3aWR0aCUyMiUzQSUyMmF1dG8lMjIlMkMlMjJoZWlnaHQlMjIlM0ElMjJhdXRvJTIyJTJDJTIyeENvbHVtbnMlMjIlM0FudWxsJTJDJTIyeUNvbHVtbnMlMjIlM0FudWxsJTJDJTIycGl2b3RDb2x1bW5zJTIyJTNBbnVsbCUyQyUyMnBpdm90QWdncmVnYXRpb24lMjIlM0FudWxsJTJDJTIydXNlQ29uc2lzdGVudENvbG9ycyUyMiUzQWZhbHNlJTJDJTIyY3VzdG9tUGxvdE9wdGlvbnMlMjIlM0ElN0IlN0QlMkMlMjJjb21tZW50VGhyZWFkJTIyJTNBJTVCJTVEJTJDJTIyY29tbWVudHNWaXNpYmxlJTIyJTNBZmFsc2UlMkMlMjJwYXJlbnRIaWVyYXJjaHklMjIlM0ElNUIlNUQlMkMlMjJkaWZmSW5zZXJ0cyUyMiUzQSU1QiU1RCUyQyUyMmRpZmZEZWxldGVzJTIyJTNBJTVCJTVEJTJDJTIyZ2xvYmFsVmFycyUyMiUzQSU3QiU3RCUyQyUyMmxhdGVzdFVzZXIlMjIlM0ElMjJhJTIwdXNlciUyMiUyQyUyMmxhdGVzdFVzZXJJZCUyMiUzQW51bGwlMkMlMjJsYXRlc3RBc3N1bWVSb2xlSW5mbyUyMiUzQW51bGwlMkMlMjJjb21tYW5kVGl0bGUlMjIlM0ElMjIlMjIlMkMlMjJzaG93Q29tbWFuZFRpdGxlJTIyJTNBZmFsc2UlMkMlMjJoaWRlQ29tbWFuZENvZGUlMjIlM0FmYWxzZSUyQyUyMmhpZGVDb21tYW5kUmVzdWx0JTIyJTNBZmFsc2UlMkMlMjJpc0xvY2tlZEluRXhhbU1vZGUlMjIlM0FmYWxzZSUyQyUyMmlQeXRob25NZXRhZGF0YSUyMiUzQW51bGwlMkMlMjJtZXRhZGF0YSUyMiUzQSU3QiU3RCUyQyUyMnN0cmVhbVN0YXRlcyUyMiUzQSU3QiU3RCUyQyUyMmRhdGFzZXRQcmV2aWV3TmFtZVRvQ21kSWRNYXAlMjIlM0ElN0IlN0QlMkMlMjJ0YWJsZVJlc3VsdEluZGV4JTIyJTNBbnVsbCUyQyUyMmxpc3RSZXN1bHRNZXRhZGF0YSUyMiUzQSU1QiU1RCUyQyUyMnN1YmNvbW1hbmRPcHRpb25zJTIyJTNBbnVsbCUyQyUyMmNvbnRlbnRTaGEyNTZIZXglMjIlM0FudWxsJTJDJTIydGFibGVSZXN1bHRTZXR0aW5nc01hcCUyMiUzQSU3QiU3RCUyQyUyMm51aWQlMjIlM0ElMjJjMmVhMjhkZS0zOTRjLTRjZTMtYTU3ZS1hZjRiZjhhMmRkOTElMjIlN0QlNUQlMkMlMjJkYXNoYm9hcmRzJTIyJTNBJTVCJTVEJTJDJTIyZ3VpZCUyMiUzQSUyMiUyMiUyQyUyMmdsb2JhbFZhcnMlMjIlM0ElN0IlN0QlMkMlMjJpUHl0aG9uTWV0YWRhdGElMjIlM0FudWxsJTJDJTIyaW5wdXRXaWRnZXRzJTIyJTNBJTdCJTdEJTJDJTIybm90ZWJvb2tNZXRhZGF0YSUyMiUzQSU3QiU3RCUyQyUyMnJlcG9zRXhwb3J0Rm9ybWF0JTIyJTNBJTIyU09VUkNFJTIyJTJDJTIyZW52aXJvbm1lbnRNZXRhZGF0YSUyMiUzQW51bGwlMkMlMjJjb21wdXRlUHJlZmVyZW5jZXMlMjIlM0FudWxsJTJDJTIyaW5wdXRXaWRnZXRQcmVmZXJlbmNlcyUyMiUzQW51bGwlMkMlMjJlbnZpcm9ubWVudFNlcmlhbGl6YXRpb25QcmVmZXJlbmNlcyUyMiUzQW51bGwlN0Q=';</script>
+
+</head>
+<body>  <script>
+window.addEventListener('load', function(event) {
+  if (window.mainJsLoadError) {
+    var u = 'https://databricks-prod-cloudfront.cloud.databricks.com/static/monolith-ui_2026-03-13_22.50.00Z_monolith-ui_r6391_71cac1ac_1778332148/js/notebook-main.js';
+    var b = document.getElementsByTagName('body')[0];
+    var c = document.createElement('div');
+    c.innerHTML = ('<h1 class="error-static-notebook">Network Error</h1>' +
+      '<p><b>Please check your network connection and try again.</b></p>' +
+      '<p>Could not load a required resource: ' + u + '</p>');
+    c.style.margin = '30px';
+    c.style.padding = '20px 50px';
+    c.style.backgroundColor = '#f5f5f5';
+    c.style.borderRadius = '5px';
+    b.appendChild(c);
+  }
+});
+</script>
+<script
+ src="https://databricks-prod-cloudfront.cloud.databricks.com/static/monolith-ui_2026-03-13_22.50.00Z_monolith-ui_r6391_71cac1ac_1778332148/js/notebook-main.js"
+ onerror="window.mainJsLoadError = true;"
+ charset="utf-8"></script>
+<script
+ src="https://databricks-prod-cloudfront.cloud.databricks.com/static/monolith-ui_2026-03-13_22.50.00Z_monolith-ui_r6391_71cac1ac_1778332148/js/metrics-graphics.js"
+ onerror="window.mainJsLoadError = true;"
+ charset="utf-8"></script>
+</body>
+</html>
